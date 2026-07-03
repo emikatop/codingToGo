@@ -5,6 +5,56 @@ app.get ('/', (req, res) => {
     res.send ('Hey Emi, gratuliere dir mit deine erste Serveranwendung. Hoffentlich, funktioniert es.')
 })
 
+app.get ('/about', (req, res) => {
+    res.send ('Second try, das ist die about Seite. Hoffentlich, funktioniert es auch.')
+}) 
+
+/* basically, if the requested method and path 
+match the route described in server.js, 
+the server will build a response.
+*/
+
+app.get ('/coffee', (req, res) => {
+    res.send ('Coffee is the best drink in the world. I love it.')
+})
+
+
+app.get ('/coffees', (req, res) => {
+    res.json ([
+        {
+            name: 'Cappuccino',
+            price: '70UAH'
+        }
+    ])
+})
+
+/*
+Браузер відкрив localhost:3000/coffees
+→ GET запит прийшов на сервер
+→ співпав з route app.get('/coffees')
+→ сервер побудував відповідь res.json()
+→ браузер отримав JSON
+*/
+
+app.get ('/coffee/:id', (req, res) => {
+    const id = Number(req.params.id)
+
+    const coffee = [ // масив об'єктів, що містить інформацію про каву
+        {
+            id: '1',
+            name: 'Cappuccino',
+            price: 70
+        },
+        {
+            id: '2',
+            name: 'Latte',
+            price: 85
+        }
+    ]
+
+    const requestedCoffee = coffee.find((coffeeType) => coffeeType.id === id) // coffeeType is a parameter that represents each object in the coffee array.
+    res.json(requestedCoffee)
+})
 app.listen (3000, () => {
     console.log('Server began to listen on port 3000')
 })
