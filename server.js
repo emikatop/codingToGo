@@ -36,25 +36,26 @@ app.get ('/coffees', (req, res) => {
 → браузер отримав JSON
 */
 
-app.get ('/coffee/:id', (req, res) => {
+app.get ('/coffeeMenu/:id', (req, res) => {
     const id = Number(req.params.id)
 
-    const coffee = [ // масив об'єктів, що містить інформацію про каву
+    const coffeeMenu = [ // масив об'єктів, що містить інформацію про каву
         {
-            id: '1',
+            id: 1,
             name: 'Cappuccino',
             price: 70
         },
         {
-            id: '2',
+            id: 2,
             name: 'Latte',
             price: 85
         }
     ]
 
-    const requestedCoffee = coffee.find((coffeeType) => coffeeType.id === id) // coffeeType is a parameter that represents each object in the coffee array.
+    const requestedCoffee = coffeeMenu.find((coffeeType) => coffeeType.id === id) // coffeeType is a parameter that represents each object in the coffee array.
     res.json(requestedCoffee)
 })
+
 app.listen (3000, () => {
     console.log('Server began to listen on port 3000')
 })
