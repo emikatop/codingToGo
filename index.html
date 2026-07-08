@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Vibe Coffee</h1>
+    <p>
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
+        Libero quisquam rerum in excepturi fugiat velit delectus natus nulla quia, 
+        explicabo culpa voluptatibus. 
+        In perspiciatis beatae odio nemo possimus saepe culpa.
+    </p>
+    <button>Choose Coffee</button>
+
+    <!--Form-->
+    <form id="contact-form">
+        <input id="name" placeholder="name">
+        <textarea id="message" placeholder="message"></textarea>
+        <button id="btn">Submit</button>
+    </form>
+
+    <script>
+        const heading = document.querySelector('h1');
+        const paragraph = document.querySelector('p');
+        const button = document.querySelector('button');
+
+        button.addEventListener('click', () => {
+            fetch('http://localhost:3000/coffees')
+                .then(response => {
+                if(!response.ok) {
+                throw new Error(`Server error: ${response.status}`)
+                }
+                return response.json()
+            })
+                .then(data => {
+                    heading.textContent = data.name;
+                })
+                .catch(err => {
+                    console.error(err)
+                })
+        });
+
+        <!--Form Submission-->
+        const form =document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const messageTextArea = document.getElementById('message');
+        const submitButton = document.getElementById('btn');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault(); //Bc the default is to reload the page
+        
+            //get the values from the input of the user
+            const name = nameInput.value
+            const message = messageTextArea.value
+
+            fetch('http://localhost:3000/contact', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ name, message })
+                })
+            })
+           .then(response => {return response.json()})
+           .then(data => {console.log(data)})
+    </script>
+</body>
+</html>

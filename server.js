@@ -1,5 +1,13 @@
+const cors = require('cors') // imports the cors module from node_modules
 const express = require ('express') // imports the express module from node_modules
 const app = express () // creates the server's object
+
+app.use(cors({
+    origin: ['http://localhost:5500',
+            'http://127.0.0.1:5500']
+})) // allows the server to accept requests from the specified origins, bc by default its prohibited.
+
+app.use (express.json()) // allows the server to parse incoming JSON data in the request body.
 
 app.get ('/', (req, res) => {
     res.send ('Hey Emi, gratuliere dir mit deine erste Serveranwendung. Hoffentlich, funktioniert es.')
@@ -20,12 +28,7 @@ app.get ('/coffee', (req, res) => {
 
 
 app.get ('/coffees', (req, res) => {
-    res.json ([
-        {
-            name: 'Cappuccino',
-            price: '70UAH'
-        }
-    ])
+    res.json ({name: 'We only have Cappuccino - becaues everything else is rarely requested.'})
 })
 
 /*
@@ -56,6 +59,12 @@ app.get ('/coffeeMenu/:id', (req, res) => {
     res.json(requestedCoffee)
 })
 
+app.post ('/contact', (req, res) => {
+    const { name, message } = req.body
+
+    console.log('Contacts recieved', { name, message })
+    res.json ({message: 'Thank you for your message!'})
+})
 app.listen (3000, () => {
     console.log('Server began to listen on port 3000')
 })
